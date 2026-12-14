@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport settings ensure proper mobile rendering inside Instagram's in-app browser -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Joja 🤍</title>
+
+  <!-- Retro Pixel Fonts for titles, UI badges, and readable pixel message text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS for responsive mobile-first layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Midnight purple palette & neon accent tokens */
+    :root {
+      --bg-midnight-dark: #0d061c;
+      --bg-midnight-mid: #16092e;
+      --bg-midnight-card: #1d0c3b;
+      --neon-pink: #ff4fd8;
+      --neon-cyan: #38f6ff;
+      --neon-gold: #ffe66d;
+      --neon-white: #f8faff;
+      --tulip-green: #3ddc84;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-midnight-dark);
+      background-image:
+        radial-gradient(circle at 50% 14%, rgba(124, 58, 237, 0.24) 0%, transparent 56%),
+        radial-gradient(circle at 15% 65%, rgba(255, 79, 216, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(56, 246, 255, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #0d061c 0%, #16092e 55%, #0d061c 100%);
+      color: var(--neon-white);
+      font-family: 'Silkscreen', monospace;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Typography helpers */
+    .font-pixel-title {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-pixel-body {
+      font-family: 'VT323', monospace;
+    }
+
+    .font-pixel-ui {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    /* Crisp pixel-art rendering for SVG sprites */
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Neon text glow effects */
+    .glow-pink {
+      text-shadow: 0 0 8px rgba(255, 79, 216, 0.85), 0 0 22px rgba(255, 79, 216, 0.45);
+    }
+
+    .glow-cyan {
+      text-shadow: 0 0 8px rgba(56, 246, 255, 0.85), 0 0 22px rgba(56, 246, 255, 0.45);
+    }
+
+    .glow-white {
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.88), 0 0 24px rgba(216, 180, 254, 0.55);
+    }
+
+    .glow-gold {
+      text-shadow: 0 0 8px rgba(255, 230, 109, 0.85), 0 0 18px rgba(255, 230, 109, 0.4);
+    }
+
+    /* Stepped neon pixel borders */
+    .pixel-box {
+      background: rgba(22, 9, 46, 0.9);
+      border: 3px solid #a855f7;
+      box-shadow:
+        0 0 0 3px #0d061c,
+        0 0 0 6px rgba(255, 79, 216, 0.42),
+        0 0 24px rgba(168, 85, 247, 0.32),
+        inset 0 0 18px rgba(168, 85, 247, 0.14);
+    }
+
+    .pixel-box-cyan {
+      background: rgba(22, 9, 46, 0.92);
+      border: 3px solid var(--neon-cyan);
+      box-shadow:
+        0 0 0 3px #0d061c,
+        0 0 0 6px rgba(56, 246, 255, 0.28),
+        0 0 22px rgba(56, 246, 255, 0.25);
+    }
+
+    /* Keyframe animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes swayTulip {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes flickerFlame {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+      35% { transform: scaleY(1.15) scaleX(0.9); opacity: 0.92; }
+      70% { transform: scaleY(0.92) scaleX(1.08); opacity: 1; }
+    }
+
+    @keyframes blinkPrompt {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    .animate-pulse-slow {
+      animation: pulseScale 2.2s ease-in-out infinite;
+    }
+
+    .animate-sway {
+      transform-origin: bottom center;
+      animation: swayTulip 3.6s ease-in-out infinite;
+    }
+
+    .animate-flame {
+      transform-origin: bottom center;
+      animation: flickerFlame 0.55s ease-in-out infinite;
+    }
+
+    .animate-blink {
+      animation: blinkPrompt 1.4s steps(2, start) infinite;
+    }
+
+    .pop-in-active {
+      animation: popIn 0.6s ease-out forwards;
+    }
+
+    /* Section entrance reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth unfold transition for the personal note */
+    .letter-paper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-10px) scaleY(0.95);
+      transform-origin: top center;
+      transition: max-height 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.6s ease,
+                  transform 0.6s ease;
+    }
+
+    .letter-paper.open {
+      max-height: 1500px;
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+
+    /* Tactile tap feedback */
+    .pixel-btn {
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .pixel-btn:active {
+      transform: scale(0.95) translateY(2px);
+    }
+
+    /* Fullscreen canvases for background stars and foreground bursts */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pink-500 selection:text-white">
+
+  <!-- Background Twinkling Neon Pixel Stars -->
+  <canvas id="star-canvas"></canvas>
+
+  <!-- Foreground Burst Particles (Confetti, Pixel Hearts, Sparkles) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- =========================================================
+       STAGE 1: TAP-TO-OPEN HOOK
+       ========================================================= -->
+  <section id="stage-1" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 text-center transition-opacity duration-700" style="background: radial-gradient(circle at center, #16092e 0%, #0d061c 88%);">
+    <!-- Subtle Top Badge -->
+    <div class="mb-6">
+      <span class="inline-block px-3 py-1.5 text-xs tracking-widest uppercase border border-purple-400/40 bg-purple-950/60 text-purple-200 rounded-sm">
+        ✦ For Joja ✦
+      </span>
+    </div>
+
+    <!-- Interactive Closed Pixel Envelope Sealed with White Tulip & Neon Heart -->
+    <button id="open-intro-btn" type="button" aria-label="Tap to open birthday envelope" class="group relative flex flex-col items-center focus:outline-none pixel-btn p-2">
+      <div class="relative w-52 h-40 sm:w-60 sm:h-44 animate-float">
+        <svg viewBox="0 0 32 24" class="w-full h-full pixel-art drop-shadow-[0_0_22px_rgba(255,79,216,0.55)]">
+          <!-- Envelope Outer & Inner Body -->
+          <rect x="1" y="2" width="30" height="20" fill="#ff4fd8" />
+          <rect x="2" y="3" width="28" height="18" fill="#16092e" />
+          <rect x="3" y="4" width="26" height="16" fill="#241047" />
+
+          <!-- Stepped Top Flap Lines -->
+          <rect x="3" y="4" width="2" height="2" fill="#ff4fd8" />
+          <rect x="5" y="6" width="2" height="2" fill="#ff4fd8" />
+          <rect x="7" y="8" width="2" height="2" fill="#ff4fd8" />
+          <rect x="9" y="10" width="2" height="2" fill="#ff4fd8" />
+          <rect x="11" y="12" width="2" height="2" fill="#ff4fd8" />
+          <rect x="13" y="13" width="6" height="2" fill="#ff4fd8" />
+          <rect x="19" y="12" width="2" height="2" fill="#ff4fd8" />
+          <rect x="21" y="10" width="2" height="2" fill="#ff4fd8" />
+          <rect x="23" y="8" width="2" height="2" fill="#ff4fd8" />
+          <rect x="25" y="6" width="2" height="2" fill="#ff4fd8" />
+          <rect x="27" y="4" width="2" height="2" fill="#ff4fd8" />
+
+          <!-- Bottom Fold Lines -->
+          <rect x="3" y="18" width="2" height="2" fill="#9333ea" />
+          <rect x="5" y="16" width="2" height="2" fill="#9333ea" />
+          <rect x="7" y="14" width="2" height="2" fill="#9333ea" />
+          <rect x="27" y="18" width="2" height="2" fill="#9333ea" />
+          <rect x="25" y="16" width="2" height="2" fill="#9333ea" />
+          <rect x="23" y="14" width="2" height="2" fill="#9333ea" />
+
+          <!-- Center Seal: White Tulip & Neon Heart Accent -->
+          <rect x="15" y="15" width="2" height="4" fill="#3ddc84" />
+          <rect x="13" y="16" width="2" height="2" fill="#3ddc84" />
+          <rect x="13" y="10" width="6" height="5" fill="#ffffff" />
+          <rect x="13" y="9" width="1" height="1" fill="#ffffff" />
+          <rect x="15" y="9" width="2" height="1" fill="#ffffff" />
+          <rect x="18" y="9" width="1" height="1" fill="#ffffff" />
+          <rect x="14" y="11" width="1" height="2" fill="#dbeafe" />
+          <rect x="17" y="11" width="1" height="2" fill="#dbeafe" />
+          <!-- Tiny Neon Heart Spark above seal -->
+          <rect x="14" y="6" width="1" height="1" fill="#ff4fd8" />
+          <rect x="17" y="6" width="1" height="1" fill="#ff4fd8" />
+          <rect x="14" y="7" width="4" height="1" fill="#ff4fd8" />
+          <rect x="15" y="8" width="2" height="1" fill="#ff4fd8" />
+        </svg>
+      </div>
+
+      <!-- Tap Prompt -->
+      <div class="mt-6 px-5 py-3 pixel-box-cyan rounded-sm animate-pulse-slow">
+        <p class="font-pixel-title text-xs sm:text-sm text-cyan-300 glow-cyan animate-blink">
+          TAP TO OPEN
+        </p>
+      </div>
+    </button>
+
+    <!-- Intermediate Reveal Banner ("Today is your SPECIAL DAY") -->
+    <div id="special-day-banner" class="hidden flex-col items-center justify-center px-4">
+      <p class="font-pixel-ui text-sm sm:text-base text-pink-300 tracking-widest uppercase mb-3 glow-pink">
+        Today is your
+      </p>
+      <h1 class="font-pixel-title text-2xl sm:text-4xl text-white leading-relaxed glow-white">
+        SPECIAL DAY
+      </h1>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CELEBRATION FLOW (STAGES 2, 3, & 4)
+       ========================================================= -->
+  <main id="main-experience" class="relative z-10 hidden w-full max-w-md mx-auto px-4 pb-16 pt-2 flex-col items-center">
+
+    <!-- Top Pixel Bunting -->
+    <div class="w-full overflow-hidden mb-3" aria-hidden="true">
+      <svg viewBox="0 0 64 10" class="w-full h-8 pixel-art">
+        <rect x="0" y="1" width="64" height="1" fill="#a855f7" />
+        <rect x="2" y="2" width="6" height="2" fill="#ff4fd8" />
+        <rect x="3" y="4" width="4" height="2" fill="#ff4fd8" />
+        <rect x="4" y="6" width="2" height="2" fill="#ff4fd8" />
+
+        <rect x="11" y="2" width="6" height="2" fill="#38f6ff" />
+        <rect x="12" y="4" width="4" height="2" fill="#38f6ff" />
+        <rect x="13" y="6" width="2" height="2" fill="#38f6ff" />
+
+        <rect x="20" y="2" width="6" height="2" fill="#ffe66d" />
+        <rect x="21" y="4" width="4" height="2" fill="#ffe66d" />
+        <rect x="22" y="6" width="2" height="2" fill="#ffe66d" />
+
+        <rect x="29" y="2" width="6" height="2" fill="#ffffff" />
+        <rect x="30" y="4" width="4" height="2" fill="#ffffff" />
+        <rect x="31" y="6" width="2" height="2" fill="#ffffff" />
+
+        <rect x="38" y="2" width="6" height="2" fill="#ff4fd8" />
+        <rect x="39" y="4" width="4" height="2" fill="#ff4fd8" />
+        <rect x="40" y="6" width="2" height="2" fill="#ff4fd8" />
+
+        <rect x="47" y="2" width="6" height="2" fill="#38f6ff" />
+        <rect x="48" y="4" width="4" height="2" fill="#38f6ff" />
+        <rect x="49" y="6" width="2" height="2" fill="#38f6ff" />
+
+        <rect x="56" y="2" width="6" height="2" fill="#ffe66d" />
+        <rect x="57" y="4" width="4" height="2" fill="#ffe66d" />
+        <rect x="58" y="6" width="2" height="2" fill="#ffe66d" />
+      </svg>
+    </div>
+
+    <!-- =======================================================
+         STAGE 2: BIRTHDAY HERO BANNER, CAKE & WHITE TULIPS
+         ======================================================= -->
+    <section id="stage-2" class="reveal-section w-full flex flex-col items-center text-center mt-2">
+
+      <!-- Floating Balloons & Center Neon Pixel Heart -->
+      <div class="w-full flex items-center justify-between px-3 mb-2">
+        <!-- Left Balloon (Cyan) -->
+        <div class="w-10 h-14 animate-float" style="animation-delay: 0.2s;">
+          <svg viewBox="0 0 12 18" class="w-full h-full pixel-art drop-shadow-[0_0_10px_rgba(56,246,255,0.7)]">
+            <rect x="4" y="1" width="4" height="1" fill="#38f6ff" />
+            <rect x="2" y="2" width="8" height="2" fill="#38f6ff" />
+            <rect x="1" y="4" width="10" height="5" fill="#38f6ff" />
+            <rect x="3" y="3" width="2" height="2" fill="#ffffff" />
+            <rect x="2" y="9" width="8" height="2" fill="#38f6ff" />
+            <rect x="4" y="11" width="4" height="1" fill="#38f6ff" />
+            <rect x="5" y="12" width="2" height="1" fill="#38f6ff" />
+            <rect x="5" y="13" width="1" height="2" fill="#c084fc" />
+            <rect x="6" y="15" width="1" height="3" fill="#c084fc" />
+          </svg>
+        </div>
+
+        <!-- Center Pixel Heart -->
+        <div class="w-8 h-8 animate-pulse-slow">
+          <svg viewBox="0 0 11 10" class="w-full h-full pixel-art drop-shadow-[0_0_10px_rgba(255,79,216,0.9)]">
+            <rect x="2" y="1" width="2" height="1" fill="#ff4fd8" />
+            <rect x="7" y="1" width="2" height="1" fill="#ff4fd8" />
+            <rect x="1" y="2" width="4" height="1" fill="#ff4fd8" />
+            <rect x="6" y="2" width="4" height="1" fill="#ff4fd8" />
+            <rect x="1" y="3" width="9" height="2" fill="#ff4fd8" />
+            <rect x="2" y="3" width="1" height="1" fill="#ffffff" />
+            <rect x="2" y="5" width="7" height="1" fill="#ff4fd8" />
+            <rect x="3" y="6" width="5" height="1" fill="#ff4fd8" />
+            <rect x="4" y="7" width="3" height="1" fill="#ff4fd8" />
+            <rect x="5" y="8" width="1" height="1" fill="#ff4fd8" />
+          </svg>
+        </div>
+
+        <!-- Right Balloon (Pink) -->
+        <div class="w-10 h-14 animate-float" style="animation-delay: 0.9s;">
+          <svg viewBox="0 0 12 18" class="w-full h-full pixel-art drop-shadow-[0_0_10px_rgba(255,79,216,0.7)]">
+            <rect x="4" y="1" width="4" height="1" fill="#ff4fd8" />
+            <rect x="2" y="2" width="8" height="2" fill="#ff4fd8" />
+            <rect x="1" y="4" width="10" height="5" fill="#ff4fd8" />
+            <rect x="3" y="3" width="2" height="2" fill="#ffffff" />
+            <rect x="2" y="9" width="8" height="2" fill="#ff4fd8" />
+            <rect x="4" y="11" width="4" height="1" fill="#ff4fd8" />
+            <rect x="5" y="12" width="2" height="1" fill="#ff4fd8" />
+            <rect x="6" y="13" width="1" height="2" fill="#c084fc" />
+            <rect x="5" y="15" width="1" height="3" fill="#c084fc" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hero Card Framed by White Pixel Tulips -->
+      <div class="relative w-full pixel-box rounded-sm px-4 py-7 mt-1">
+        <p class="font-pixel-ui text-xs text-cyan-300 tracking-widest uppercase mb-3 glow-cyan">
+          ★ Celebrating You ★
+        </p>
+
+        <h1 class="font-pixel-title text-xl sm:text-2xl leading-relaxed text-white glow-white mb-2">
+          Happy Birthday
+        </h1>
+        <h2 class="font-pixel-title text-2xl sm:text-3xl leading-relaxed text-pink-400 glow-pink mb-5">
+          Joja!
+        </h2>
+
+        <!-- Swaying White Tulips + Interactive Birthday Cake -->
+        <div class="flex items-end justify-center gap-3 sm:gap-5 mt-2">
+          <!-- Left White Tulip -->
+          <div class="w-12 h-20 animate-sway" style="animation-delay: 0.1s;">
+            <svg viewBox="0 0 14 24" class="w-full h-full pixel-art drop-shadow-[0_0_10px_rgba(255,255,255,0.65)]">
+              <rect x="3" y="2" width="1" height="2" fill="#ffffff" />
+              <rect x="6" y="2" width="2" height="2" fill="#ffffff" />
+              <rect x="10" y="2" width="1" height="2" fill="#ffffff" />
+              <rect x="3" y="4" width="8" height="5" fill="#ffffff" />
+              <rect x="4" y="5" width="1" height="3" fill="#e0e7ff" />
+              <rect x="9" y="5" width="1" height="3" fill="#e0e7ff" />
+              <rect x="4" y="9" width="6" height="1" fill="#f1f5f9" />
+              <rect x="6" y="10" width="2" height="13" fill="#3ddc84" />
+              <rect x="3" y="14" width="3" height="2" fill="#3ddc84" />
+              <rect x="2" y="13" width="2" height="2" fill="#22c55e" />
+              <rect x="8" y="16" width="3" height="2" fill="#3ddc84" />
+              <rect x="10" y="15" width="2" height="2" fill="#22c55e" />
+            </svg>
+          </div>
+
+          <!-- Interactive Pixel Birthday Cake (Tap candles to blow out) -->
+          <button id="cake-btn" type="button" aria-label="Tap the birthday cake candles to blow them out" class="group flex flex-col items-center focus:outline-none pixel-btn p-1">
+            <div class="w-28 h-24 sm:w-32 sm:h-28 relative">
+              <svg viewBox="0 0 28 24" class="w-full h-full pixel-art drop-shadow-[0_0_14px_rgba(255,230,109,0.45)]">
+                <!-- Lit Candle Flames -->
+                <g id="candle-flames">
+                  <g class="animate-flame">
+                    <rect x="8" y="1" width="2" height="3" fill="#ffe66d" />
+                    <rect x="8" y="2" width="2" height="2" fill="#ff7b00" />
+                  </g>
+                  <g class="animate-flame" style="animation-delay: 0.15s;">
+                    <rect x="13" y="0" width="2" height="4" fill="#ffe66d" />
+                    <rect x="13" y="2" width="2" height="2" fill="#ff4fd8" />
+                  </g>
+                  <g class="animate-flame" style="animation-delay: 0.3s;">
+                    <rect x="18" y="1" width="2" height="3" fill="#ffe66d" />
+                    <rect x="18" y="2" width="2" height="2" fill="#ff7b00" />
+                  </g>
+                </g>
+
+                <!-- Smoke Wisps after blowing out -->
+                <g id="candle-smoke" class="hidden">
+                  <rect x="8" y="1" width="1" height="1" fill="#cbd5e1" />
+                  <rect x="9" y="2" width="1" height="1" fill="#94a3b8" />
+                  <rect x="14" y="0" width="1" height="1" fill="#e2e8f0" />
+                  <rect x="13" y="2" width="1" height="1" fill="#94a3b8" />
+                  <rect x="19" y="1" width="1" height="1" fill="#cbd5e1" />
+                  <rect x="18" y="2" width="1" height="1" fill="#94a3b8" />
+                </g>
+
+                <!-- Candles -->
+                <rect x="8" y="4" width="2" height="4" fill="#38f6ff" />
+                <rect x="13" y="4" width="2" height="4" fill="#ff4fd8" />
+                <rect x="18" y="4" width="2" height="4" fill="#38f6ff" />
+
+                <!-- Top Cake Layer & White Frosting -->
+                <rect x="5" y="8" width="18" height="5" fill="#f472b6" />
+                <rect x="5" y="8" width="18" height="2" fill="#ffffff" />
+                <rect x="6" y="10" width="2" height="1" fill="#ffffff" />
+                <rect x="11" y="10" width="2" height="2" fill="#ffffff" />
+                <rect x="16" y="10" width="2" height="1" fill="#ffffff" />
+                <rect x="20" y="10" width="2" height="2" fill="#ffffff" />
+
+                <!-- Bottom Cake Layer & Cyan Frosting -->
+                <rect x="3" y="13" width="22" height="7" fill="#a855f7" />
+                <rect x="3" y="13" width="22" height="2" fill="#38f6ff" />
+                <rect x="4" y="15" width="2" height="1" fill="#38f6ff" />
+                <rect x="9" y="15" width="2" height="2" fill="#38f6ff" />
+                <rect x="14" y="15" width="2" height="1" fill="#38f6ff" />
+                <rect x="19" y="15" width="2" height="2" fill="#38f6ff" />
+
+                <!-- Sprinkles -->
+                <rect x="6" y="18" width="2" height="1" fill="#ffe66d" />
+                <rect x="12" y="17" width="2" height="1" fill="#ff4fd8" />
+                <rect x="18" y="18" width="2" height="1" fill="#ffffff" />
+
+                <!-- Plate -->
+                <rect x="1" y="20" width="26" height="2" fill="#e2e8f0" />
+                <rect x="3" y="22" width="22" height="1" fill="#94a3b8" />
+              </svg>
+            </div>
+            <span id="cake-prompt" class="mt-1 px-2.5 py-1 text-[11px] font-pixel-ui text-amber-200 bg-purple-950/80 border border-amber-300/40 rounded-sm glow-gold">
+              Tap candles to make a wish ✨
+            </span>
+          </button>
+
+          <!-- Right White Tulip -->
+          <div class="w-12 h-20 animate-sway" style="animation-delay: 0.8s;">
+            <svg viewBox="0 0 14 24" class="w-full h-full pixel-art drop-shadow-[0_0_10px_rgba(255,255,255,0.65)]">
+              <rect x="3" y="2" width="1" height="2" fill="#ffffff" />
+              <rect x="6" y="2" width="2" height="2" fill="#ffffff" />
+              <rect x="10" y="2" width="1" height="2" fill="#ffffff" />
+              <rect x="3" y="4" width="8" height="5" fill="#ffffff" />
+              <rect x="4" y="5" width="1" height="3" fill="#e0e7ff" />
+              <rect x="9" y="5" width="1" height="3" fill="#e0e7ff" />
+              <rect x="4" y="9" width="6" height="1" fill="#f1f5f9" />
+              <rect x="6" y="10" width="2" height="13" fill="#3ddc84" />
+              <rect x="3" y="15" width="3" height="2" fill="#3ddc84" />
+              <rect x="2" y="14" width="2" height="2" fill="#22c55e" />
+              <rect x="8" y="13" width="3" height="2" fill="#3ddc84" />
+              <rect x="10" y="12" width="2" height="2" fill="#22c55e" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Cue -->
+      <div class="mt-6 flex flex-col items-center text-purple-300/80 animate-bounce">
+        <span class="text-[10px] tracking-widest uppercase mb-1">Scroll Down</span>
+        <span class="text-xs">▼</span>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 3: UNFOLDING NOTE ("A NOTE FOR YOU")
+         ======================================================= -->
+    <section id="stage-3" class="reveal-section w-full mt-8 flex flex-col items-center">
+      <div class="text-center mb-4">
+        <p class="font-pixel-ui text-xs text-pink-300 tracking-widest uppercase glow-pink mb-1">
+          ✦ From My Heart ✦
+        </p>
+        <h3 class="font-pixel-title text-base sm:text-lg text-white glow-white">
+          A Note For You
+        </h3>
+      </div>
+
+      <!-- Pixel Card & Unfolding Letter -->
+      <div class="w-full pixel-box rounded-sm p-4 sm:p-5">
+        <button id="toggle-letter-btn" type="button" class="w-full flex items-center justify-between gap-3 text-left focus:outline-none pixel-btn p-1">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-9 shrink-0">
+              <svg viewBox="0 0 16 12" class="w-full h-full pixel-art">
+                <rect x="0" y="0" width="16" height="12" fill="#ff4fd8" />
+                <rect x="1" y="1" width="14" height="10" fill="#16092e" />
+                <rect x="2" y="2" width="2" height="1" fill="#ff4fd8" />
+                <rect x="4" y="3" width="2" height="1" fill="#ff4fd8" />
+                <rect x="6" y="4" width="4" height="1" fill="#ff4fd8" />
+                <rect x="10" y="3" width="2" height="1" fill="#ff4fd8" />
+                <rect x="12" y="2" width="2" height="1" fill="#ff4fd8" />
+                <rect x="7" y="6" width="2" height="2" fill="#ffffff" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-pixel-ui text-sm font-bold text-white">A Note For You</p>
+              <p id="letter-status-text" class="font-pixel-ui text-xs text-cyan-300 animate-blink">
+                Tap to unfold note 💌
+              </p>
+            </div>
+          </div>
+
+          <span id="letter-chevron" class="px-2.5 py-1 text-xs font-pixel-ui bg-pink-500/20 border border-pink-400/50 text-pink-200 rounded-sm shrink-0">
+            OPEN
+          </span>
+        </button>
+
+        <!-- Unfolding Letter Body -->
+        <div id="letter-content" class="letter-paper">
+          <div class="mt-4 pt-4 border-t-2 border-dashed border-purple-400/40">
+            <div class="bg-[#0d061c]/95 border border-purple-400/30 rounded-sm p-4 sm:p-5">
+              <p class="font-pixel-body text-xl sm:text-2xl leading-relaxed text-purple-50 tracking-wide whitespace-pre-line">Happy Birthday, Joja.
+
+Today is a day to celebrate you and all the warmth you bring into the world. I also want to say how truly sorry I am for any time I ever made you feel sad or hurt—you never deserved a single moment of sadness.
+
+More than anything, I wish for you to be forever happy, surrounded by peace, light, and people who cherish you. I hope every single one of your wishes and dreams comes true, today and always.
+
+Happy Birthday, Joja. 🤍</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STAGE 4: FINAL SURPRISE (GIFT BOX -> WHITE TULIPS)
+         ======================================================= -->
+    <section id="stage-4" class="reveal-section w-full mt-12 flex flex-col items-center text-center">
+      <p class="font-pixel-ui text-xs text-cyan-300 tracking-widest uppercase glow-cyan mb-1">
+        ✦ Final Surprise ✦
+      </p>
+      <h3 class="font-pixel-title text-base sm:text-lg text-white glow-white mb-5">
+        A Little Gift For You
+      </h3>
+
+      <!-- Closed Pixel Gift Box -->
+      <div id="gift-box-wrapper" class="flex flex-col items-center">
+        <button id="open-gift-btn" type="button" aria-label="Tap to open the final pixel gift box" class="group flex flex-col items-center focus:outline-none pixel-btn p-2">
+          <div class="w-36 h-36 sm:w-40 sm:h-40 animate-float">
+            <svg viewBox="0 0 24 24" class="w-full h-full pixel-art drop-shadow-[0_0_22px_rgba(255,79,216,0.6)]">
+              <!-- Bow -->
+              <rect x="7" y="2" width="3" height="2" fill="#38f6ff" />
+              <rect x="14" y="2" width="3" height="2" fill="#38f6ff" />
+              <rect x="9" y="3" width="6" height="2" fill="#38f6ff" />
+              <rect x="11" y="4" width="2" height="2" fill="#ffffff" />
+
+              <!-- Lid -->
+              <rect x="2" y="6" width="20" height="4" fill="#ff4fd8" />
+              <rect x="3" y="7" width="18" height="2" fill="#f472b6" />
+              <rect x="10" y="6" width="4" height="4" fill="#38f6ff" />
+
+              <!-- Base -->
+              <rect x="4" y="10" width="16" height="11" fill="#c026d3" />
+              <rect x="5" y="11" width="14" height="9" fill="#a21caf" />
+              <rect x="4" y="10" width="16" height="1" fill="#701a75" />
+              <rect x="10" y="10" width="4" height="11" fill="#38f6ff" />
+              <rect x="11" y="10" width="2" height="11" fill="#a5f3fc" />
+            </svg>
+          </div>
+
+          <span class="mt-3 px-4 py-2.5 pixel-box-cyan rounded-sm font-pixel-title text-[11px] sm:text-xs text-cyan-300 glow-cyan animate-blink">
+            TAP TO OPEN GIFT
+          </span>
+        </button>
+      </div>
+
+      <!-- Revealed White Tulip Bouquet & Closing Wish -->
+      <div id="bouquet-reveal" class="hidden w-full pixel-box rounded-sm p-5 sm:p-6 flex-col items-center">
+        <div class="w-56 h-52 sm:w-64 sm:h-56 mb-3 animate-float">
+          <svg viewBox="0 0 36 34" class="w-full h-full pixel-art drop-shadow-[0_0_20px_rgba(255,255,255,0.65)]">
+            <!-- Floating Hearts & Stars -->
+            <rect x="4" y="5" width="1" height="1" fill="#ff4fd8" />
+            <rect x="6" y="5" width="1" height="1" fill="#ff4fd8" />
+            <rect x="4" y="6" width="3" height="1" fill="#ff4fd8" />
+            <rect x="5" y="7" width="1" height="1" fill="#ff4fd8" />
+
+            <rect x="29" y="4" width="1" height="1" fill="#38f6ff" />
+            <rect x="31" y="4" width="1" height="1" fill="#38f6ff" />
+            <rect x="29" y="5" width="3" height="1" fill="#38f6ff" />
+            <rect x="30" y="6" width="1" height="1" fill="#38f6ff" />
+
+            <rect x="17" y="1" width="2" height="2" fill="#ffe66d" />
+            <rect x="8" y="2" width="1" height="1" fill="#ffffff" />
+            <rect x="27" y="2" width="1" height="1" fill="#ffffff" />
+
+            <!-- Stems & Leaves -->
+            <rect x="17" y="11" width="2" height="18" fill="#3ddc84" />
+            <rect x="12" y="13" width="2" height="11" fill="#22c55e" />
+            <rect x="14" y="21" width="2" height="6" fill="#3ddc84" />
+            <rect x="22" y="13" width="2" height="11" fill="#22c55e" />
+            <rect x="20" y="21" width="2" height="6" fill="#3ddc84" />
+            <rect x="9" y="16" width="2" height="8" fill="#16a34a" />
+            <rect x="25" y="16" width="2" height="8" fill="#16a34a" />
+
+            <rect x="8" y="20" width="4" height="2" fill="#3ddc84" />
+            <rect x="24" y="20" width="4" height="2" fill="#3ddc84" />
+            <rect x="11" y="17" width="3" height="2" fill="#4ade80" />
+            <rect x="22" y="17" width="3" height="2" fill="#4ade80" />
+
+            <!-- Center Top White Tulip -->
+            <rect x="14" y="4" width="1" height="2" fill="#ffffff" />
+            <rect x="17" y="4" width="2" height="2" fill="#ffffff" />
+            <rect x="21" y="4" width="1" height="2" fill="#ffffff" />
+            <rect x="14" y="6" width="8" height="5" fill="#ffffff" />
+            <rect x="15" y="7" width="1" height="3" fill="#e0e7ff" />
+            <rect x="20" y="7" width="1" height="3" fill="#e0e7ff" />
+            <rect x="15" y="11" width="6" height="1" fill="#f8fafc" />
+
+            <!-- Upper Left White Tulip -->
+            <rect x="9" y="7" width="1" height="2" fill="#ffffff" />
+            <rect x="12" y="7" width="2" height="2" fill="#ffffff" />
+            <rect x="15" y="7" width="1" height="2" fill="#ffffff" />
+            <rect x="9" y="9" width="7" height="4" fill="#ffffff" />
+            <rect x="10" y="10" width="1" height="2" fill="#dbeafe" />
+            <rect x="10" y="13" width="5" height="1" fill="#f1f5f9" />
+
+            <!-- Upper Right White Tulip -->
+            <rect x="20" y="7" width="1" height="2" fill="#ffffff" />
+            <rect x="22" y="7" width="2" height="2" fill="#ffffff" />
+            <rect x="26" y="7" width="1" height="2" fill="#ffffff" />
+            <rect x="20" y="9" width="7" height="4" fill="#ffffff" />
+            <rect x="25" y="10" width="1" height="2" fill="#dbeafe" />
+            <rect x="21" y="13" width="5" height="1" fill="#f1f5f9" />
+
+            <!-- Outer Left White Tulip -->
+            <rect x="6" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="9" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="12" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="6" y="13" width="7" height="4" fill="#ffffff" />
+            <rect x="7" y="17" width="5" height="1" fill="#e2e8f0" />
+
+            <!-- Outer Right White Tulip -->
+            <rect x="23" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="26" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="29" y="11" width="1" height="2" fill="#ffffff" />
+            <rect x="23" y="13" width="7" height="4" fill="#ffffff" />
+            <rect x="24" y="17" width="5" height="1" fill="#e2e8f0" />
+
+            <!-- Ribbon -->
+            <rect x="13" y="24" width="10" height="3" fill="#ff4fd8" />
+            <rect x="11" y="27" width="4" height="2" fill="#ff4fd8" />
+            <rect x="21" y="27" width="4" height="2" fill="#ff4fd8" />
+            <rect x="16" y="24" width="4" height="3" fill="#38f6ff" />
+            <rect x="14" y="29" width="2" height="3" fill="#ff4fd8" />
+            <rect x="20" y="29" width="2" height="3" fill="#ff4fd8" />
+          </svg>
+        </div>
+
+        <p class="font-pixel-ui text-xs text-pink-300 uppercase tracking-widest mb-2 glow-pink">
+          White Tulips For Joja
+        </p>
+        <h4 class="font-pixel-title text-sm sm:text-base leading-relaxed text-white glow-white">
+          Wishing you the happiest year ahead, Joja
+        </h4>
+      </div>
+
+      <!-- Replay Action -->
+      <button id="replay-btn" type="button" class="mt-12 px-4 py-2 text-xs font-pixel-ui text-purple-300/80 hover:text-white border border-purple-500/40 bg-purple-950/40 rounded-sm pixel-btn">
+        ↻ Replay Celebration
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Interactive Neon-Pixel Birthday Experience for Joja
+     * Manages responsive canvas starfield & particle bursts plus the 4-stage flow.
+     */
+    (function () {
+      const starCanvas = document.getElementById('star-canvas');
+      const starCtx = starCanvas.getContext('2d');
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      function resizeCanvases() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        starCanvas.width = width;
+        starCanvas.height = height;
+        fxCanvas.width = width;
+        fxCanvas.height = height;
+      }
+
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      // Twinkling pixel stars on midnight purple backdrop
+      const starColors = ['#ffffff', '#ff4fd8', '#38f6ff', '#ffe66d', '#c084fc'];
+      const stars = Array.from({ length: 55 }, () => ({
+        x: Math.floor(Math.random() * width),
+        y: Math.floor(Math.random() * height),
+        size: Math.random() > 0.7 ? 3 : 2,
+        color: starColors[Math.floor(Math.random() * starColors.length)],
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.03
+      }));
+
+      function renderStars() {
+        starCtx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.75 * ((Math.sin(s.phase) + 1) / 2);
+          starCtx.globalAlpha = alpha;
+          starCtx.fillStyle = s.color;
+          starCtx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        }
+        starCtx.globalAlpha = 1;
+      }
+
+      // Neon pixel confetti & heart particle engine
+      let particles = [];
+      const burstColors = ['#ff4fd8', '#38f6ff', '#ffe66d', '#ffffff', '#c084fc', '#3ddc84'];
+
+      function spawnBurst(originX, originY, count = 75, mode = 'celebration') {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 7.5;
+          const isHeart = mode === 'hearts' ? Math.random() > 0.35 : Math.random() > 0.78;
+          const color = mode === 'tulips'
+            ? (Math.random() > 0.4 ? '#ffffff' : '#ff4fd8')
+            : burstColors[Math.floor(Math.random() * burstColors.length)];
+
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            gravity: 0.14 + Math.random() * 0.06,
+            drag: 0.97,
+            size: Math.random() > 0.5 ? 6 : 4,
+            color,
+            isHeart,
+            life: 1.0,
+            decay: 0.011 + Math.random() * 0.01
+          });
+        }
+      }
+
+      function drawPixelHeart(ctx, x, y, scale, color) {
+        ctx.fillStyle = color;
+        const p = Math.max(1, Math.floor(scale / 3));
+        const rx = Math.round(x);
+        const ry = Math.round(y);
+        ctx.fillRect(rx - 2 * p, ry - p, p, p);
+        ctx.fillRect(rx + p, ry - p, p, p);
+        ctx.fillRect(rx - 2 * p, ry, 5 * p, p);
+        ctx.fillRect(rx - p, ry + p, 3 * p, p);
+        ctx.fillRect(rx, ry + 2 * p, p, p);
+      }
+
+      function renderParticles() {
+        fxCtx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          if (p.isHeart) {
+            drawPixelHeart(fxCtx, p.x, p.y, p.size, p.color);
+          } else {
+            fxCtx.fillStyle = p.color;
+            fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+          }
+        }
+        fxCtx.globalAlpha = 1;
+      }
+
+      function animateLoop() {
+        renderStars();
+        renderParticles();
+        requestAnimationFrame(animateLoop);
+      }
+      animateLoop();
+
+      // Stage 1: Tap-to-open hook
+      const stage1 = document.getElementById('stage-1');
+      const openIntroBtn = document.getElementById('open-intro-btn');
+      const specialDayBanner = document.getElementById('special-day-banner');
+      const mainExperience = document.getElementById('main-experience');
+      let introOpened = false;
+
+      openIntroBtn.addEventListener('click', () => {
+        if (introOpened) return;
+        introOpened = true;
+
+        spawnBurst(width / 2, height / 2, 110, 'celebration');
+
+        openIntroBtn.classList.add('hidden');
+        specialDayBanner.classList.remove('hidden');
+        specialDayBanner.classList.add('flex', 'pop-in-active');
+
+        setTimeout(() => {
+          stage1.style.opacity = '0';
+          stage1.style.pointerEvents = 'none';
+
+          mainExperience.classList.remove('hidden');
+          mainExperience.classList.add('flex');
+
+          setTimeout(() => {
+            document.getElementById('stage-2').classList.add('visible');
+            spawnBurst(width / 2, height * 0.28, 60, 'hearts');
+          }, 120);
+
+          setTimeout(() => {
+            document.getElementById('stage-3').classList.add('visible');
+          }, 380);
+
+          setTimeout(() => {
+            document.getElementById('stage-4').classList.add('visible');
+          }, 620);
+
+          setTimeout(() => {
+            stage1.classList.add('hidden');
+          }, 750);
+        }, 1450);
+      });
+
+      // Stage 2: Interactive birthday cake candles
+      const cakeBtn = document.getElementById('cake-btn');
+      const candleFlames = document.getElementById('candle-flames');
+      const candleSmoke = document.getElementById('candle-smoke');
+      const cakePrompt = document.getElementById('cake-prompt');
+      let candlesBlown = false;
+
+      cakeBtn.addEventListener('click', () => {
+        const rect = cakeBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.3;
+
+        if (!candlesBlown) {
+          candlesBlown = true;
+          candleFlames.classList.add('hidden');
+          candleSmoke.classList.remove('hidden');
+          cakePrompt.textContent = 'Wish made! May it come true 🤍';
+          cakePrompt.classList.remove('text-amber-200');
+          cakePrompt.classList.add('text-cyan-200');
+          spawnBurst(cx, cy, 65, 'hearts');
+        } else {
+          candlesBlown = false;
+          candleFlames.classList.remove('hidden');
+          candleSmoke.classList.add('hidden');
+          cakePrompt.textContent = 'Tap candles to make a wish ✨';
+          cakePrompt.classList.add('text-amber-200');
+          cakePrompt.classList.remove('text-cyan-200');
+        }
+      });
+
+      // Stage 3: Unfolding personal note
+      const toggleLetterBtn = document.getElementById('toggle-letter-btn');
+      const letterContent = document.getElementById('letter-content');
+      const letterStatusText = document.getElementById('letter-status-text');
+      const letterChevron = document.getElementById('letter-chevron');
+      let letterOpen = false;
+
+      toggleLetterBtn.addEventListener('click', () => {
+        letterOpen = !letterOpen;
+        if (letterOpen) {
+          letterContent.classList.add('open');
+          letterStatusText.textContent = 'Tap to fold note';
+          letterStatusText.classList.remove('animate-blink');
+          letterChevron.textContent = 'CLOSE';
+
+          const rect = toggleLetterBtn.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + 20, 35, 'hearts');
+        } else {
+          letterContent.classList.remove('open');
+          letterStatusText.textContent = 'Tap to unfold note 💌';
+          letterStatusText.classList.add('animate-blink');
+          letterChevron.textContent = 'OPEN';
+        }
+      });
+
+      // Stage 4: Final pixel gift box -> bouquet of white tulips
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const giftBoxWrapper = document.getElementById('gift-box-wrapper');
+      const bouquetReveal = document.getElementById('bouquet-reveal');
+
+      openGiftBtn.addEventListener('click', () => {
+        const rect = openGiftBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        spawnBurst(cx, cy, 95, 'tulips');
+
+        giftBoxWrapper.classList.add('hidden');
+        bouquetReveal.classList.remove('hidden');
+        bouquetReveal.classList.add('flex', 'pop-in-active');
+      });
+
+      // Replay celebration state reset
+      const replayBtn = document.getElementById('replay-btn');
+      replayBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        introOpened = false;
+        candlesBlown = false;
+        letterOpen = false;
+
+        candleFlames.classList.remove('hidden');
+        candleSmoke.classList.add('hidden');
+        cakePrompt.textContent = 'Tap candles to make a wish ✨';
+        cakePrompt.classList.add('text-amber-200');
+        cakePrompt.classList.remove('text-cyan-200');
+
+        letterContent.classList.remove('open');
+        letterStatusText.textContent = 'Tap to unfold note 💌';
+        letterStatusText.classList.add('animate-blink');
+        letterChevron.textContent = 'OPEN';
+
+        bouquetReveal.classList.add('hidden');
+        bouquetReveal.classList.remove('flex', 'pop-in-active');
+        giftBoxWrapper.classList.remove('hidden');
+
+        mainExperience.classList.add('hidden');
+        mainExperience.classList.remove('flex');
+        document.getElementById('stage-2').classList.remove('visible');
+        document.getElementById('stage-3').classList.remove('visible');
+        document.getElementById('stage-4').classList.remove('visible');
+
+        specialDayBanner.classList.add('hidden');
+        specialDayBanner.classList.remove('flex', 'pop-in-active');
+        openIntroBtn.classList.remove('hidden');
+
+        stage1.classList.remove('hidden');
+        stage1.style.opacity = '1';
+        stage1.style.pointerEvents = 'auto';
+      });
+    })();
+  </script>
+</body>
+</html>
